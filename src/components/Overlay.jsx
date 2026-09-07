@@ -30,9 +30,31 @@ export default function Overlay() {
         <h2 className="section-title">Selected <em>Projects</em></h2>
         <div className="grid">
 
+          <div className="glass-card" style={{ gridColumn: '1 / -1', border: '1px solid rgba(255, 140, 0, 0.35)', background: 'linear-gradient(135deg, rgba(25, 25, 30, 0.7) 0%, rgba(238, 86, 34, 0.08) 100%)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
+              <h3 className="project-name" style={{ fontSize: '2rem', margin: 0 }}>SwitchAI <span style={{ fontSize: '1rem', color: '#ff8c00', fontWeight: 'normal' }}>★ Featured AI Platform</span></h3>
+              <span style={{ fontFamily: 'DM Mono', fontSize: '0.8rem', color: '#ff8c00', border: '1px solid rgba(255,140,0,0.3)', padding: '0.2rem 0.6rem', borderRadius: '4px' }}>LatentForce BuildSprint 2026</span>
+            </div>
+            <p style={{ color: '#ff8c00', fontFamily: 'Cormorant Garamond', fontSize: '1.25rem', fontStyle: 'italic', marginBottom: '0.8rem' }}>"One memory. Many AI models."</p>
+            <p className="project-desc" style={{ maxWidth: '900px' }}>
+              An intelligent, provider-agnostic conversational platform that decouples conversation memory, user goals, and architectural decisions from individual AI providers. Enables frictionless mid-thread switching across 7 major cloud LLMs (Gemini, OpenAI, Claude, DeepSeek, Groq, Mistral, Cohere) and an embedded 28-domain offline RAG engine with zero context loss via universal Context Passport payloads. Built with smart task-based auto-routing, 30s circuit breaker failover, keyless live web search, and 32-byte Fernet encrypted credential isolation.
+            </p>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <span className="tag tag-gold">FastAPI</span>
+              <span className="tag tag-gold">Python 3.8+</span>
+              <span className="tag tag-gold">React 18 + TS</span>
+              <span className="tag">Offline 28-Domain RAG</span>
+              <span className="tag">Multi-LLM Orchestration</span>
+              <span className="tag">Fernet Encryption</span>
+              <span className="tag">SQLAlchemy / SQLite</span>
+              <span className="tag">DuckDuckGo Search</span>
+            </div>
+            <a href="https://github.com/Santhosh939s/Switch-AI-LatentForce" target="_blank" rel="noreferrer" className="project-arrow">View GitHub Repository →</a>
+          </div>
+
           <div className="glass-card" style={{ gridColumn: '1 / -1' }}>
-            <h3 className="project-name" style={{ fontSize: '2rem' }}>MSK Code Arena <span style={{ fontSize: '1rem', color: '#ff8c00' }}>★ Featured</span></h3>
-            <p className="project-desc" style={{ maxWidth: '800px' }}>An intelligent platform that automatically transforms raw text problem statements from any source into a structured LeetCode-style coding workspace. Features a custom code execution engine, Monaco Editor integration, hidden test-case evaluation, and AI-powered parsing for frictionless DSA practice.</p>
+            <h3 className="project-name" style={{ fontSize: '1.8rem' }}>MSK Code Arena <span style={{ fontSize: '0.9rem', color: '#ff8c00' }}>★ Featured</span></h3>
+            <p className="project-desc" style={{ maxWidth: '850px' }}>An intelligent platform that automatically transforms raw text problem statements from any source into a structured LeetCode-style coding workspace. Features a custom code execution engine, Monaco Editor integration, hidden test-case evaluation, and AI-powered parsing for frictionless DSA practice.</p>
             <div style={{ marginBottom: '1.5rem' }}>
               <span className="tag tag-gold">Gemini API</span>
               <span className="tag">React</span>
@@ -112,27 +134,27 @@ export default function Overlay() {
         <div className="grid">
           <div className="glass-card">
             <h3 style={{ marginBottom: '1rem', color: '#ff8c00' }}>Frontend</h3>
-            <p style={{ color: '#bbb', lineHeight: '1.6' }}>HTML5 · CSS · JavaScript<br />Next.js · React</p>
+            <p style={{ color: '#bbb', lineHeight: '1.6' }}>React 18 · TypeScript · JavaScript<br />Next.js · Tailwind CSS · HTML5 / CSS3</p>
           </div>
           <div className="glass-card">
             <h3 style={{ marginBottom: '1rem', color: '#ff8c00' }}>Backend & DB</h3>
-            <p style={{ color: '#bbb', lineHeight: '1.6' }}>Node.js · Express.js · PHP<br />MySQL · MongoDB · Firebase</p>
+            <p style={{ color: '#bbb', lineHeight: '1.6' }}>FastAPI · Node.js · Express.js<br />SQLAlchemy · SQLite · MongoDB · Firebase</p>
           </div>
           <div className="glass-card">
             <h3 style={{ marginBottom: '1rem', color: '#ff8c00' }}>Languages</h3>
-            <p style={{ color: '#bbb', lineHeight: '1.6' }}>Java · Python<br />C · C++</p>
+            <p style={{ color: '#bbb', lineHeight: '1.6' }}>Python · TypeScript · JavaScript<br />Java · C · C++</p>
           </div>
           <div className="glass-card">
-            <h3 style={{ marginBottom: '1rem', color: '#ff8c00' }}>Tools</h3>
-            <p style={{ color: '#bbb', lineHeight: '1.6' }}>Git · GitHub · VS Code<br />Postman · Wireshark</p>
+            <h3 style={{ marginBottom: '1rem', color: '#ff8c00' }}>AI & Intelligent Systems</h3>
+            <p style={{ color: '#bbb', lineHeight: '1.6' }}>Multi-LLM Orchestration · Offline RAG<br />Context Passport · Minimax & Alpha-Beta</p>
+          </div>
+          <div className="glass-card">
+            <h3 style={{ marginBottom: '1rem', color: '#ff8c00' }}>Security & Tools</h3>
+            <p style={{ color: '#bbb', lineHeight: '1.6' }}>Fernet Encryption · Git / GitHub<br />Postman · Wireshark · Traffic Analysis</p>
           </div>
           <div className="glass-card">
             <h3 style={{ marginBottom: '1rem', color: '#ff8c00' }}>Core Subjects</h3>
-            <p style={{ color: '#bbb', lineHeight: '1.6' }}>DBMS · Operating Systems<br />Computer Networks · OOPs</p>
-          </div>
-          <div className="glass-card">
-            <h3 style={{ marginBottom: '1rem', color: '#ff8c00' }}>AI / ML Concepts</h3>
-            <p style={{ color: '#bbb', lineHeight: '1.6' }}>Minimax Algorithm<br />Alpha-Beta Pruning<br />Traffic Analysis Models</p>
+            <p style={{ color: '#bbb', lineHeight: '1.6' }}>DBMS · Operating Systems<br />Computer Networks · OOPs · System Design</p>
           </div>
         </div>
       </section>
