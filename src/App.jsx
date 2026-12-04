@@ -6,14 +6,18 @@ import Overlay from './components/Overlay';
 import ProjectModal from './components/ProjectModal';
 import './index.css';
 
-function ScrollManager({ pendingSectionRef }) {
+function ScrollManager({ pages, pendingSectionRef }) {
   const scroll = useScroll();
 
   useEffect(() => {
     const scrollToElement = (targetId) => {
       const element = document.getElementById(targetId);
-      if (element && scroll && scroll.el) {
-        const top = element.getBoundingClientRect().top + scroll.el.scrollTop;
+      const overlayEl = document.querySelector('.overlay-container');
+      if (element && overlayEl && scroll && scroll.el) {
+        const top = Math.max(
+          0,
+          element.getBoundingClientRect().top - overlayEl.getBoundingClientRect().top - 24
+        );
         scroll.el.scrollTop = top;
       }
     };
@@ -24,25 +28,34 @@ function ScrollManager({ pendingSectionRef }) {
 
     window.addEventListener('scrollToSection', handleScrollEvent);
 
-    let timerId;
+    let raf1;
+    let raf2;
+    let raf3;
     if (pendingSectionRef.current) {
       const target = pendingSectionRef.current;
       pendingSectionRef.current = null;
-      timerId = window.setTimeout(() => {
-        scrollToElement(target);
-      }, 60);
+      raf1 = window.requestAnimationFrame(() => {
+        raf2 = window.requestAnimationFrame(() => {
+          raf3 = window.requestAnimationFrame(() => {
+            scrollToElement(target);
+          });
+        });
+      });
     }
 
     return () => {
       window.removeEventListener('scrollToSection', handleScrollEvent);
-      if (timerId) window.clearTimeout(timerId);
+      if (raf1) window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+      if (raf3) window.cancelAnimationFrame(raf3);
     };
-  }, [scroll, pendingSectionRef]);
+  }, [scroll, pages, pendingSectionRef]);
 
   return null;
 }
 
 function App() {
+  const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
   const [pages, setPages] = useState(11.5);
   const pendingSectionRef = useRef(null);
@@ -66,13 +79,15 @@ function App() {
     <>
       <div id="canvas-container">
         <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
-          <ScrollControls key={pages} pages={pages} damping={0.25}>
-            <ScrollManager pendingSectionRef={pendingSectionRef} />
+          <ScrollControls pages={pages} damping={0.25}>
+            <ScrollManager pages={pages} pendingSectionRef={pendingSectionRef} />
             <Scroll>
               <SpaceScene />
             </Scroll>
             <Scroll html style={{ width: '100%' }}>
               <Overlay
+                activeCategory={activeCategory}
+                onCategoryChange={setActiveCategory}
                 onSelectProject={setSelectedProject}
                 onMeasureHeight={handleMeasureHeight}
               />

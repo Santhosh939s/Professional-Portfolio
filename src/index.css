@@ -354,19 +354,12 @@ h6 {
   background: linear-gradient(145deg, rgba(25, 25, 30, 0.65) 0%, rgba(255, 140, 0, 0.05) 100%);
 }
 
-.project-card-top {
+.project-card-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
-  margin-bottom: 0.85rem;
-}
-
-.project-id-badge {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.72rem;
-  color: #9a9aa6;
-  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
 }
 
 .project-featured-badge {
@@ -375,9 +368,11 @@ h6 {
   color: #ff8c00;
   border: 1px solid rgba(255, 140, 0, 0.35);
   background: rgba(255, 140, 0, 0.08);
-  padding: 0.15rem 0.55rem;
+  padding: 0.2rem 0.6rem;
   border-radius: 999px;
   white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
 }
 
 .project-tags {

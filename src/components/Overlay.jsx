@@ -1,9 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { ExternalLink, GitBranch, Layers } from 'lucide-react';
 import { PROJECTS, PROJECT_CATEGORIES, SKILL_GROUPS } from '../data/projects';
 
-export default function Overlay({ onSelectProject, onMeasureHeight }) {
-  const [activeCategory, setActiveCategory] = useState('All');
+export default function Overlay({
+  activeCategory,
+  onCategoryChange,
+  onSelectProject,
+  onMeasureHeight,
+}) {
   const containerRef = useRef(null);
   const filterTriggeredRef = useRef(false);
 
@@ -48,10 +52,10 @@ export default function Overlay({ onSelectProject, onMeasureHeight }) {
     };
   }, [onMeasureHeight, filteredProjects.length]);
 
-  const handleCategoryChange = (category) => {
+  const handleCategoryClick = (category) => {
     if (category === activeCategory) return;
     filterTriggeredRef.current = true;
-    setActiveCategory(category);
+    onCategoryChange(category);
   };
 
   const scrollToId = (e, id) => {
@@ -95,7 +99,7 @@ export default function Overlay({ onSelectProject, onMeasureHeight }) {
         </p>
         <div className="btn-group">
           <a href="#projects" onClick={(e) => scrollToId(e, 'projects')} className="btn btn-primary">
-            View 15 Projects
+            View Projects
           </a>
           <a href="#contact" onClick={(e) => scrollToId(e, 'contact')} className="btn btn-outline">
             Get In Touch
@@ -124,7 +128,7 @@ export default function Overlay({ onSelectProject, onMeasureHeight }) {
               role="tab"
               aria-selected={activeCategory === category}
               className={`filter-pill ${activeCategory === category ? 'filter-pill-active' : ''}`}
-              onClick={() => handleCategoryChange(category)}
+              onClick={() => handleCategoryClick(category)}
             >
               {category} <span className="filter-count">{categoryCounts[category]}</span>
             </button>
@@ -137,12 +141,11 @@ export default function Overlay({ onSelectProject, onMeasureHeight }) {
               key={project.id}
               className={`glass-card project-card ${project.featured ? 'project-card-featured' : ''}`}
             >
-              <div className="project-card-top">
-                <span className="project-id-badge">{project.domain}</span>
+              <div className="project-card-header">
+                <h3 className="project-name">{project.name}</h3>
                 {project.featured && <span className="project-featured-badge">★ Flagship</span>}
               </div>
 
-              <h3 className="project-name">{project.name}</h3>
               <p className="project-desc">{project.summary}</p>
 
               <div className="project-tags">
