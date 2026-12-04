@@ -138,9 +138,7 @@ export default function Overlay({ onSelectProject, onMeasureHeight }) {
               className={`glass-card project-card ${project.featured ? 'project-card-featured' : ''}`}
             >
               <div className="project-card-top">
-                <span className="project-id-badge">
-                  #{project.id} · {project.domain}
-                </span>
+                <span className="project-id-badge">{project.domain}</span>
                 {project.featured && <span className="project-featured-badge">★ Flagship</span>}
               </div>
 

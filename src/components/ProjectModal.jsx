@@ -29,8 +29,6 @@ export default function ProjectModal({ project, onClose }) {
         <div className="project-modal-header">
           <div>
             <div className="project-modal-meta">
-              <span>#{project.id}</span>
-              <span>·</span>
               <span>{project.domain}</span>
             </div>
             <h2 id="project-modal-title" className="project-modal-title">

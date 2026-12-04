@@ -11,6 +11,42 @@ export const PROJECT_CATEGORIES = [
  */
 export const PROJECTS = [
   {
+    id: 'offensive-ai-pentesting',
+    name: 'Offensive AI & Autonomous API Penetration Testing',
+    domain: 'Autonomous Offensive AI & Dual-SLM (UROP)',
+    category: 'AI & ML',
+    featured: true,
+    liveUrl: 'https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting/releases/tag/v1.0.0',
+    liveLabel: 'Release v1.0.0',
+    githubUrl: 'https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting',
+    summary:
+      'Offline UROP autonomous API pentesting platform powered by two 4-bit quantized Qwen2.5-1.5B LoRA specialists running in 1.94 GB CPU RAM with 100% LocalLab F1 and 563/563 tests passing.',
+    problem:
+      'Cloud LLMs leak private OpenAPI schemas, multi-task fine-tuning on small models degrades classification accuracy (94.44% down to 68.89%), and generic AI scanners hallucinate exploitability on 404s.',
+    techStack: [
+      'Qwen2.5-1.5B-Instruct (GGUF Q4_K_M)',
+      'llama.cpp (llama-cli.exe)',
+      'Python 3.10+',
+      'Flask REST API v1',
+      'Playwright & httpx',
+      'Pydantic v2 & cryptography',
+      'SQLite',
+      'Pytest (563 Tests)',
+    ],
+    tags: ['Qwen2.5-1.5B GGUF', 'llama.cpp', 'Dual-SLM ReAct', 'Flask API', '563/563 Pytest'],
+    architecture: [
+      'Discovers endpoints via a 6-stage pipeline (OpenAPI 3.x, GraphQL introspection, HTML/JS AST extraction, Playwright network capture, shadow route scan).',
+      'Sequentially schedules two Q4_K_M specialists via CentralInferenceScheduler: Stage 2 Threat Classifier (94.44% / 99.65% accuracy) and Stage 4 ReAct Agent (100% JSON compliance, 204/204).',
+      'Enforces PolicyEngine/ScopeValidator boundaries and grounds verdicts in EvidenceStore (separating CWE-209 vs. CWE-89, CWE-347, and HTTP 404s).',
+    ],
+    highlights: [
+      'Confirmed 8/8 genuine REST & GraphQL vulnerabilities (BOLA, Mass Assignment, SQLi, alg:none JWT) with 0 false positives (F1 = 1.0000).',
+      'Runs on 8 GB RAM consumer CPUs with 1,985.92 MB peak RAM and zero GPU required.',
+      '50-client multi-tenant load test hit 637–860 RPS, 0 HTTP 500s, and 27/27 cross-tenant IDOR probes blocked.',
+      '563/563 automated pytest regression tests passing across 56 modules.',
+    ],
+  },
+  {
     id: '01',
     name: 'MSK Code Arena',
     domain: 'Full-Stack Online Judge & Sandbox',
@@ -418,42 +454,6 @@ export const PROJECTS = [
     highlights: [
       'Full Windows RPA workflow orchestration in under 10 MB.',
       'Thread-safe execution keeps the desktop GUI responsive during batch runs.',
-    ],
-  },
-  {
-    id: '13',
-    name: 'Offensive AI & Autonomous API Penetration Testing',
-    domain: 'Autonomous Offensive AI & Dual-SLM (UROP)',
-    category: 'AI & ML',
-    featured: true,
-    liveUrl: 'https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting/releases/tag/v1.0.0',
-    liveLabel: 'Release v1.0.0',
-    githubUrl: 'https://github.com/Santhosh939s/OffensiveAIandAutonomousAPIPenetrationTesting',
-    summary:
-      'Offline UROP autonomous API pentesting platform powered by two 4-bit quantized Qwen2.5-1.5B LoRA specialists running in 1.94 GB CPU RAM with 100% LocalLab F1 and 563/563 tests passing.',
-    problem:
-      'Cloud LLMs leak private OpenAPI schemas, multi-task fine-tuning on small models degrades classification accuracy (94.44% down to 68.89%), and generic AI scanners hallucinate exploitability on 404s.',
-    techStack: [
-      'Qwen2.5-1.5B-Instruct (GGUF Q4_K_M)',
-      'llama.cpp (llama-cli.exe)',
-      'Python 3.10+',
-      'Flask REST API v1',
-      'Playwright & httpx',
-      'Pydantic v2 & cryptography',
-      'SQLite',
-      'Pytest (563 Tests)',
-    ],
-    tags: ['Qwen2.5-1.5B GGUF', 'llama.cpp', 'Dual-SLM ReAct', 'Flask API', '563/563 Pytest'],
-    architecture: [
-      'Discovers endpoints via a 6-stage pipeline (OpenAPI 3.x, GraphQL introspection, HTML/JS AST extraction, Playwright network capture, shadow route scan).',
-      'Sequentially schedules two Q4_K_M specialists via CentralInferenceScheduler: Stage 2 Threat Classifier (94.44% / 99.65% accuracy) and Stage 4 ReAct Agent (100% JSON compliance, 204/204).',
-      'Enforces PolicyEngine/ScopeValidator boundaries and grounds verdicts in EvidenceStore (separating CWE-209 vs. CWE-89, CWE-347, and HTTP 404s).',
-    ],
-    highlights: [
-      'Confirmed 8/8 genuine REST & GraphQL vulnerabilities (BOLA, Mass Assignment, SQLi, alg:none JWT) with 0 false positives (F1 = 1.0000).',
-      'Runs on 8 GB RAM consumer CPUs with 1,985.92 MB peak RAM and zero GPU required.',
-      '50-client multi-tenant load test hit 637–860 RPS, 0 HTTP 500s, and 27/27 cross-tenant IDOR probes blocked.',
-      '563/563 automated pytest regression tests passing across 56 modules.',
     ],
   },
   {
