@@ -244,7 +244,7 @@ h6 {
   top: 0;
   left: 0;
   width: 100%;
-  padding: 3rem 5vw 2rem 5vw;
+  padding: 2.5rem 5vw 1.5rem 5vw;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -260,13 +260,305 @@ h6 {
   pointer-events: auto;
 }
 
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
 .nav a {
+  color: #bbbbbb;
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   pointer-events: auto;
   transition: color 0.3s ease;
 }
 
 .nav a:hover {
   color: #ff8c00 !important;
+}
+
+/* Projects Header & Filters */
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.projects-subtitle {
+  color: #aaa;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 650px;
+  margin: 0;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  pointer-events: auto;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(25, 25, 30, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #bbb;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter-pill:hover {
+  border-color: rgba(255, 140, 0, 0.45);
+  color: #fff;
+}
+
+.filter-pill-active {
+  background: rgba(255, 140, 0, 0.15);
+  border-color: #ff8c00;
+  color: #ff8c00;
+}
+
+.filter-count {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+/* Project Cards */
+.projects-grid {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.project-card-featured {
+  border-color: rgba(255, 140, 0, 0.25);
+  background: linear-gradient(145deg, rgba(25, 25, 30, 0.65) 0%, rgba(255, 140, 0, 0.05) 100%);
+}
+
+.project-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.project-id-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: #9a9aa6;
+  letter-spacing: 0.04em;
+}
+
+.project-featured-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: #ff8c00;
+  border: 1px solid rgba(255, 140, 0, 0.35);
+  background: rgba(255, 140, 0, 0.08);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.project-tags {
+  margin-bottom: 1.25rem;
+}
+
+.project-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: auto;
+}
+
+.project-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.project-arrow-muted {
+  color: #ccc;
+}
+
+.project-arrow-muted:hover {
+  color: #ff8c00;
+}
+
+.project-env-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: #7d7d8a;
+}
+
+.project-details-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 140, 0, 0.35);
+  background: rgba(255, 140, 0, 0.08);
+  color: #ff8c00;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.project-details-btn:hover {
+  background: #ff8c00;
+  color: #111;
+}
+
+/* Architecture Modal */
+.project-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(3, 3, 8, 0.82);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.project-modal-card {
+  width: 100%;
+  max-width: 780px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(18, 18, 24, 0.96);
+  border: 1px solid rgba(255, 140, 0, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.project-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.75rem 2rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-modal-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: #ff8c00;
+  margin-bottom: 0.4rem;
+}
+
+.project-modal-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  color: #fff;
+}
+
+.project-modal-close {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ddd;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.project-modal-close:hover {
+  border-color: #ff8c00;
+  color: #ff8c00;
+}
+
+.project-modal-body {
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.project-modal-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ff8c00;
+  margin-bottom: 0.65rem;
+}
+
+.project-modal-text {
+  margin: 0;
+  color: #c8c8d0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.project-modal-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  color: #c8c8d0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.project-modal-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 12, 16, 0.8);
+}
+
+.project-modal-btn {
+  padding: 0.7rem 1.35rem;
+  font-size: 0.8rem;
+  gap: 0.5rem;
 }
 
 @media (max-width: 768px) {
@@ -276,11 +568,23 @@ h6 {
 
   .nav {
     flex-direction: column;
-    padding: 2rem 5vw;
-    gap: 1rem;
+    padding: 1.5rem 5vw;
+    gap: 0.75rem;
   }
 
-  .nav>div {
-    gap: 1.5rem !important;
+  .nav-links {
+    gap: 1.1rem;
+    justify-content: center;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-modal-header,
+  .project-modal-body,
+  .project-modal-footer {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
 }
