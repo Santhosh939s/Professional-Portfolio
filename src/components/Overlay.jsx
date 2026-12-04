@@ -13,14 +13,14 @@ export default function Overlay({
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === 'All') return PROJECTS;
-    return PROJECTS.filter((project) => project.category === activeCategory);
+    return PROJECTS.filter((project) => project.categories.includes(activeCategory));
   }, [activeCategory]);
 
   const categoryCounts = useMemo(() => {
     const counts = { All: PROJECTS.length };
     for (const cat of PROJECT_CATEGORIES) {
       if (cat !== 'All') {
-        counts[cat] = PROJECTS.filter((p) => p.category === cat).length;
+        counts[cat] = PROJECTS.filter((p) => p.categories.includes(cat)).length;
       }
     }
     return counts;
